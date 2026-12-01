@@ -115,6 +115,14 @@ test real workflows.
 **Scope:** One domain, Tier 1 autonomy (agents analyze and propose), with
 evidence bundles required for every merged change.
 
+**Decision brief (optional):** Trial the [decision
+brief](../operational-templates/decision-brief.md) on one decision point where a
+human already decides, in both forms if useful. Record escalation precision,
+time to decide and override correctness, and compare with and without the
+optional step of recording a preliminary leaning before seeing the
+recommendation. This is evidence-gathering: the brief's properties are reasoned
+from adjacent research, not validated for agent oversight.
+
 **Tooling investment:** Minimal. Use existing CI/CD with added evidence
 gates. Do not invest in specialized agent platforms before validating the
 workflow.

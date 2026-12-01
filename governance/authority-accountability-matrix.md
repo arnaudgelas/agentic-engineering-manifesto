@@ -315,6 +315,7 @@ For traceability, here is where each of the five cases identified in the swarm r
 - `governance/evidence-bundle-schema.md` — what each authority's signoff produces in the bundle.
 - `governance/integrated-audit-trail.md` — how this matrix's decisions appear in a regulator-walkthrough.
 - `glossary.md` (repo root) — term-collision appendix.
+- [`manifesto/manifesto-principles-05.md#decision-rights-and-the-escalation-path`](../manifesto/manifesto-principles-05.md#decision-rights-and-the-escalation-path) — decision rights between humans and agents (who frames, who decides, who answers for each decision point). This matrix assigns authority *between governance frameworks*; the two are distinct and do not merge.
 
 ---
 

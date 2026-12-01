@@ -3228,7 +3228,10 @@ from action to irreversibility must exceed the sum of alert detection latency,
 human notification latency, assessment time, and intervention execution time.
 If this condition cannot be satisfied, HOTL is not providing the claimed
 governance function — the pattern must be upgraded to HITL or the action&#39;s
-reversibility must be engineered to be longer.</p>
+reversibility must be engineered to be longer. Detection here means an
+automated mechanism that routes exceptions to a named responder; a human
+watching a dashboard is not a detection mechanism (see <em>Decision rights and the
+escalation path</em> below).</p>
 <p><strong>Human Off the Loop (HOLL).</strong> The agent executes fully autonomously within a
 machine-enforced policy envelope. No human is present during operation. This is
 the Tier 4 pattern for in-envelope actions. HOLL requires three conditions
@@ -3274,6 +3277,89 @@ operation in practice.</em></p>
 not documented, or if their review produces no structured record of judgment
 rationale, independent validation is organizational theater, not a governance
 control.</em></p>
+<h3 id="decision-rights-and-the-escalation-path">Decision rights and the escalation path</h3><p>Tiers and oversight patterns say what an agent may do and how a human is
+involved. They do not by themselves say who makes each decision, or what the
+human sees when asked to. As maturity rises, decisions rather than execution
+become the limiting resource, and human attention is the scarcest input to
+them. Every human gate spends review capacity: a human who is asked too often
+scrutinizes each request less, and an escalation policy that asks more can be
+less safe than one that asks better. Review capacity therefore limits the
+tier alongside the phase ceiling: a tier is real only to the extent that
+humans can exercise the oversight it assigns.</p>
+<p><em>Evidence status (as of 2026-12-01): no controlled study of approval fatigue in
+agent oversight is known to the authors. The capacity limit is reasoned from
+human-factors research on monitoring and automation use. Calibrate it locally,
+as with every threshold in this document.</em></p>
+<p><strong>Decision points.</strong> A decision point is a recurring kind of fork inside a
+task — for example choosing a dependency, retrying or aborting, or changing a
+schema. Decision rights answer three questions for each decision point: who
+<em>frames</em> it (defines the problem and generates the options), who <em>decides</em>, and
+who <em>answers</em> for the outcome. The decider follows from the oversight pattern:
+a human under HITL and EDL, the agent under HOTL and HOLL. The party who
+answers is always a named human (P12). Decisions that P12 reserves to humans
+are marked non-delegable and are always HITL or EDL.</p>
+<p><strong>Assigning a pattern.</strong> Assign the oversight pattern to each decision point
+by weighing reversibility and the irreversibility window, blast radius,
+novelty, whether the outcome can be verified and how quickly feedback arrives,
+whether P12 reserves it, and time-criticality. Delegate to the agent where
+outcomes are verifiable and feedback is fast, for example where an evaluation
+suite covers the decision. Where feedback is slow or absent, keep a human or a
+qualified expert and require structured analysis in place of intuitive
+judgment. An agent&#39;s own statement of confidence is not a criterion:
+model-authored rationale is an untrusted assertion (P9).</p>
+<p><strong>The register.</strong> Any decision point at which an agent operates at Tier 2 or
+above has an entry in a decision-rights register: framer, oversight pattern,
+decider, accountable human, escalation triggers, and the default. Entries at
+Tier 3 and above also state the brief form, the evidence supporting the
+current pattern, and how classification coverage is tracked; Tier 4 entries
+add reversion triggers and an audit cadence. &quot;Tier&quot; means what the agent&#39;s
+permissions actually allow, not what is declared.</p>
+<p><strong>Escalation.</strong> Escalation triggers are defined in advance and not left to the
+agent&#39;s discretion alone: leaving the envelope, an irreversible step,
+conflicting evidence, novelty, repeated failure, or a cost ceiling. A fork that
+matches no registered decision point is escalated, or handled under the most
+restrictive pattern permitted; it is never resolved on agent discretion alone.
+Escalation is rationed: non-urgent decisions are batched, a default on timeout
+is permitted only for reversible decisions, and interruption rate is measured.
+Every human decision is recorded, and recurring decisions are codified into the
+envelope so that future escalations shrink. Moving a decision point to a less
+restrictive pattern needs evidence that the current pattern is working
+(escalation precision, override correctness, after-action results) and
+pre-defined triggers that reverse it; a failure reverses it.</p>
+<p><strong>The decision brief.</strong> When a human decides, what they see determines the
+quality of the decision. The brief lets the human see what is being decided and
+challenge the framing; see genuine alternatives with the consequences and
+failure modes of each; verify the key claims within a stated time; know the
+deadline and the default if there is no response; and see raw evidence, quoted
+with provenance, separately from the agent&#39;s synthesis. A <em>full</em> brief — for
+non-delegable decisions, Tier 3, novel or irreversible decisions, and expert
+review — also shows the alternatives before the recommendation, and offers at
+least two materially different alternatives besides deferring or doing nothing,
+or records why fewer exist. A <em>compact</em> brief serves routine reversible
+decisions and time-critical cases. The brief as shown is recorded with the
+decision, the rationale, the decider, and the time taken. An agent writes the
+brief, so it is an untrusted assertion until checked against the trace:
+completeness is validated automatically and sampled by someone other than the
+author.</p>
+<p><strong>Humans must stay able to act.</strong> Where a pattern relies on a human acting —
+HOTL intervention, HOLL reversion — the named humans&#39; ability to do so is
+exercised and evidenced at a defined cadence.</p>
+<p><em>Minimum bar (decision rights): If the decision points in an agent&#39;s work have
+no stated framer, decider and accountable human, who decides is whoever happens
+to be present, and the tier model is nominal.</em></p>
+<p><em>Minimum bar (unclassified forks): If a fork with no registered decision point
+can be resolved on agent discretion alone, decision rights exist only on paper.</em></p>
+<p><em>Minimum bar (escalation): If escalation relies only on agent discretion, or
+its precision is not measured, it is either silent or noise.</em></p>
+<p><em>Minimum bar (decision brief): If a human-decided brief cannot be checked
+against the trace within its stated verification time, the human is approving a
+narrative.</em></p>
+<p><em>Minimum bar (decision record): If the brief as shown to the human is not
+recorded alongside the decision, the decision cannot be audited or learned
+from.</em></p>
+<p><em>Minimum bar (HOTL, monitoring by exception): In addition to the HOTL minimum
+bar above, HOTL that depends on continuous human vigilance is not providing
+oversight; detection must be automatic and humans must receive exceptions.</em></p>
 <hr>
 <h2 id="6-knowledge-and-memory-are-distinct-infrastructure">6. Knowledge and memory are distinct infrastructure</h2><p>An agent without memory is a liability. But knowledge and memory are not the
 same thing, and conflating them is dangerous.</p>
@@ -3534,7 +3620,8 @@ freshness rules in the Definition of Done; controls in a failed or waived state
 with no recorded resolution timeline or expiry; accountability ownership gaps —
 active production components with no named, current owner; rubber-stamping
 patterns — review-time distribution anomalies and approval-without-trace events
-as defined in the accountability metrics; and model, prompt, or tool manifest
+as defined in the accountability metrics; escalation precision and
+classification coverage for decision points (Principle 5); and model, prompt, or tool manifest
 changes that have not triggered an evaluation re-run. Governance-state
 observability makes the difference between a system that is governed and a
 system that appears governed. If the current health of the governance state
@@ -3953,6 +4040,15 @@ involvement. The oversight patterns from P5 specify the structure of that
 involvement. Together they close the gap between &quot;a named human is accountable&quot;
 (a statement about who) and &quot;accountability is actually being exercised&quot; (a
 statement about how).</p>
+<p><strong>The decision brief is how visibility is delivered at the moment of
+decision.</strong> The decisions this principle reserves to named humans — accepting
+residual risk, approving production exposure, waiving controls — are the
+non-delegable decision points defined in
+<a href="manifesto-principles-05.html#decision-rights-and-the-escalation-path">Principle 5</a>.
+For them, accountability is only as real as what the human sees: the framing,
+the alternatives and their failure modes, and a way to check the key claims
+against the trace. A brief the human cannot check is an approval of a
+narrative, not an exercise of accountability.</p>
 <p>Accountability failures in agentic systems cluster around three patterns:</p>
 <p><em>Accountability diffusion</em> — the accountable human&#39;s name is on the record, but
 their actual review was nominal. The oversight design nominally provides HITL;
@@ -4818,6 +4914,168 @@ assessment.</li>
 <li>Demotion is immediate; re-promotion requires a fresh checklist pass and
 a complete incident review.</li>
 </ul>
+<hr>
+<h2 id="decision-rights-escalation-and-human-attention-extended-guidance">Decision Rights, Escalation and Human Attention: Extended Guidance</h2><p><em>See <a href="manifesto-principles-05.html#decision-rights-and-the-escalation-path">Decision rights and the escalation path</a>
+for the normative text. Worked example:
+<a href="#pattern-i-decision-brief-and-escalation-path">Pattern I</a>.
+Templates: <a href="operational-templates/decision-rights-register.html">decision-rights register</a>,
+<a href="operational-templates/decision-brief.html">decision brief</a>,
+<a href="operational-templates/decision-record.html">decision record</a>.</em></p>
+<h3 id="finding-decision-points">Finding Decision Points</h3><p>Start from the forks that already reach humans: merge approvals, escalation
+requests, exception queues. Group them into recurring kinds (&quot;dependency choice&quot;,
+&quot;retry versus abort&quot;, &quot;schema change&quot;) and register each as a decision point.
+Do not try to list every possible fork in advance. Register the high-volume and
+high-consequence ones first, then grow the register from what the traces show.</p>
+<p>Where traces can recognize a fork (a tool call or state change that matches a
+decision point&#39;s trigger), classification coverage is the share of observed
+forks that matched a registered decision point. Unmatched forks are handled under
+the most restrictive permitted pattern and reviewed as candidates for
+registration. Where trace standards do not yet exist, register decision points by
+hand from incident and review records; coverage then cannot be measured, and the
+register should say so.</p>
+<h3 id="choosing-who-decides">Choosing Who Decides</h3><p>For each decision point, work through the assignment criteria in the principle,
+in this order:</p>
+<ol>
+<li><strong>Is it reserved to a human by Principle 12?</strong> If yes, it is non-delegable
+(HITL or EDL) and the rest of the analysis only chooses the brief form.</li>
+<li><strong>Can the outcome be verified, and how fast does feedback arrive?</strong> Decisions
+whose outcomes an evaluation suite or a production check confirms quickly
+are candidates for delegation. Kahneman and Klein&#39;s analysis of when
+intuitive judgment can be trusted turns on the same two conditions: an
+environment regular enough to learn, and feedback from practice
+(<a href="https://pubmed.ncbi.nlm.nih.gov/19739881/">Kahneman &amp; Klein, 2009</a>). The
+point applies equally to agents and to humans: where feedback is slow or
+absent, neither an agent&#39;s fluency nor a person&#39;s gut feeling is evidence of
+quality.</li>
+<li><strong>How reversible is it, and how large is the blast radius?</strong> Reversible,
+low-blast-radius decisions with verifiable outcomes can run at HOTL or HOLL;
+the irreversibility-window arithmetic in the principle still applies.</li>
+<li><strong>How novel is it?</strong> Forks outside the specified distribution stay with a
+human regardless of how the earlier criteria came out.</li>
+<li><strong>How time-critical is it?</strong> Time-critical decisions use the compact brief,
+or are delegated with a pre-defined reversion path; they are not made by
+skipping the brief.</li>
+</ol>
+<p>An agent&#39;s statement of its own confidence is deliberately absent from this list.
+Confidence in an AI system has been associated with less critical effort from the
+people reviewing it (<a href="https://doi.org/10.1145/3706598.3713778">Lee et al., 2025</a>,
+a self-report survey, so an association and not a measured effect), and the
+principle already treats model-authored rationale as untrusted.</p>
+<h3 id="escalation-rationing">Escalation Rationing</h3><p>Treat each human gate as spending review capacity.</p>
+<ul>
+<li><strong>Batch</strong> non-urgent decisions into a digest delivered at a set cadence.</li>
+<li><strong>Default on timeout</strong> only where the decision is reversible; for irreversible
+decisions the default is to defer.</li>
+<li><strong>Measure interruption rate</strong> per human and per decision point, and set a
+target the register records.</li>
+<li><strong>Track escalation precision</strong>: the share of escalations that changed or
+informed the decision. Low precision means humans are being asked things the
+system could settle, and the likely consequence is that people stop
+reading. Parasuraman and Riley describe the neglect or underuse of
+automation as <em>disuse</em>, commonly traced to false alarms
+(<a href="https://journals.sagepub.com/doi/10.1518/001872097778543886">Parasuraman &amp; Riley, 1997</a>).
+Over-escalation is the same failure applied to humans: a stream of requests
+that are not worth reading.</li>
+<li><strong>Learn from precedent.</strong> Every human decision is recorded. When the same
+decision recurs with the same outcome, propose codifying it into the
+envelope or the evaluation suite and remove the escalation.</li>
+</ul>
+<p>Also see the volume-reduction approach in
+<a href="#pattern-g-exception-based-governance-at-scale">Pattern G</a>.</p>
+<h3 id="monitoring-by-exception-seeded-exception-protocol">Monitoring by Exception: Seeded-Exception Protocol</h3><p>Human attention on a source where little happens degrades quickly; Bainbridge,
+drawing on vigilance research, concluded that rare abnormalities need automatic
+detection and alarms and cannot be left to continuous human watching
+(<a href="https://doi.org/10.1016/0005-1098(83)90046-8">Bainbridge, 1983</a>). A theory
+paper from process control rather than a measurement study, it is used here as a
+design principle. For HOTL decision points, measure rather than assume:</p>
+<ol>
+<li><strong>Seed exceptions.</strong> Inject synthetic exceptions that the detection mechanism
+should catch, including ones that arrive outside working hours.</li>
+<li><strong>Measure each stage</strong>: detection, notification, acknowledgment by the named
+responder, and intervention. Record each time.</li>
+<li><strong>Exercise the intervention.</strong> The responder performs the real intervention or
+reversion step in a safe environment, so that the time includes the actual
+work and not the intention.</li>
+<li><strong>Check reachability.</strong> A named responder and a named backup exist, and
+acknowledgment time is measured, not only notification time.</li>
+<li><strong>Repeat at a defined cadence</strong> and retain the evidence with the register
+entry. A result that exceeds the irreversibility window means the pattern must
+change (to HITL) or the action must be made more reversible.</li>
+</ol>
+<p>A human watching a dashboard does not count as a detection mechanism for this
+protocol.</p>
+<h3 id="decision-point-lifecycle">Decision Point Lifecycle</h3><p>A decision point&#39;s pattern is a claim that can be wrong, and it changes over time.</p>
+<ul>
+<li><strong>Promotion</strong> (to a less restrictive pattern) needs evidence from the
+register entry: escalation precision, override correctness (were the human&#39;s
+overrides later confirmed right?), after-action results, and the absence of
+unexplained reversals. Pre-define the triggers that would reverse the change
+before promoting.</li>
+<li><strong>Demotion</strong> is immediate on a failure that the current pattern should have
+caught, and is recorded with the reason.</li>
+<li><strong>Review cadence</strong> is stated in the entry. An entry with no recent evidence is
+treated as stale and handled under the most restrictive pattern until
+reviewed.</li>
+</ul>
+<h3 id="decision-brief-adequacy-audit">Decision Brief Adequacy Audit</h3><p>The agent writes the brief, so the brief is an untrusted assertion
+(<a href="manifesto-principles-09.html">Principle 9</a>). Check it independently:</p>
+<ul>
+<li><strong>Automated completeness validation</strong> against the template (the schema
+if one is adopted): required properties present, verification path stated,
+deadline and default present.</li>
+<li><strong>Sampled audit</strong> by someone other than the brief&#39;s author, at a defined
+sampling rate set in the register. Auditors look for strawman alternatives,
+boilerplate failure modes, evidence and synthesis blended together, and claims
+that cannot be checked against the trace in the stated time.</li>
+<li><strong>Outcome signals</strong>: the reframe rate (how often the human changed the
+problem statement or the alternatives) and override correctness. A reframe
+rate near zero on a decision point that is nominally HITL can mean the human
+is not deciding; a very high rate means the agent is framing poorly.</li>
+<li><strong>Feedback</strong>: audit findings update the template and the agent&#39;s briefing
+instructions.</li>
+</ul>
+<h3 id="why-the-full-brief-shows-alternatives-first">Why the Full Brief Shows Alternatives First</h3><p>Studies of people deciding with AI help find that designs that make the person
+think before accepting the AI&#39;s answer reduced over-reliance, while people
+liked those designs least
+(<a href="https://arxiv.org/abs/2102.09692">Buçinca, Malaya &amp; Gajos, 2021</a>). These
+&quot;cognitive forcing&quot; designs cost time and goodwill, which is why the principle
+requires them only for the full brief, the highest-stakes cases. A further
+practice, recommended and not required: have the human record a preliminary
+leaning before seeing the recommendation, and compare it with the decision in the
+record. Test it in a pilot before requiring it. The evidence is from laboratory
+tasks and is not specific to agent oversight.</p>
+<h3 id="keeping-humans-able-to-act">Keeping Humans Able to Act</h3><p>Automation that takes over the routine work leaves humans the exceptions, which
+are harder, with less practice. Bainbridge observed that a formerly experienced
+operator who monitors an automated process may now be inexperienced
+(<a href="https://doi.org/10.1016/0005-1098(83)90046-8">Bainbridge, 1983</a>). The
+principle requires that the named humans&#39; ability to intervene is exercised and
+evidenced at a defined cadence. Practical means:</p>
+<ul>
+<li><strong>Situation digests.</strong> A periodic summary for HOTL and Tier 4 owners of what
+the agent has been doing, what it escalated, what it decided alone, and what
+changed. The aim is to keep the human&#39;s picture of the system current: what
+is happening, what it means, and what is likely next. That is the subject of
+research on <em>situation awareness</em>
+(<a href="https://doi.org/10.1518/001872095779049543">Endsley, 1995</a>).</li>
+<li><strong>Intervention exercises.</strong> Folded into the seeded-exception protocol above.</li>
+<li><strong>Qualification.</strong> Expert and non-delegable decisions need reviewers who can
+evaluate the question, with their qualifications documented (the EDL bar).
+People tend to skip checks they cannot perform; qualification is the remedy.</li>
+<li><strong>After-action review.</strong> Compare what the brief predicted with what happened.
+The comparison keeps the human&#39;s expectations and the agent&#39;s behavior aligned
+and feeds the lifecycle evidence.</li>
+</ul>
+<h3 id="evidence-and-its-limits">Evidence and Its Limits</h3><p>The design above draws on human-factors research, much of it older and from
+other domains, and on recent studies that are small, self-reported, or
+simulated. No controlled study of approval fatigue in agent oversight is known
+to the authors. One recent preprint models oversight as a finite resource and
+argues that more escalation can lower safety, but the result comes from a model
+with an assumed fatigue curve and simulated reviewers on a small curated set,
+with no human participants
+(<a href="https://arxiv.org/abs/2606.08919">Turan, 2026</a>); treat it as a hypothesis.
+Treat every number you adopt from this guidance as a starting point to calibrate
+against your own review data, and treat the first pilot as evidence-gathering
+before any of the optional practices becomes mandatory.</p>
 <hr>
 <h2 id="principle-6-knowledge-memory-extended-guidance">Principle 6 — Knowledge &amp; Memory: Extended Guidance</h2><p><em>See Principle 6 in the manifesto for the core statement and minimum bar.</em></p>
 <h3 id="memory-governance-properties-operational-detail">Memory Governance Properties — Operational Detail</h3><p>The manifesto lists five governance properties. Here is what each means in
@@ -6376,6 +6634,9 @@ restoration.</li>
 <p>Anti-pattern: The agent modifies the production config without escalation
 because its prompt says &quot;complete the migration.&quot; Infrastructure enforcement —
 not prompt compliance — must block this.</p>
+<p>See <a href="#pattern-i-decision-brief-and-escalation-path">Pattern I</a> for what the
+escalation request should carry when a human must decide among alternatives,
+not only approve one.</p>
 <h3 id="pattern-f-governance-that-didnt-prevent-the-incident">Pattern F — Governance That Didn&#39;t Prevent the Incident</h3><p>Scenario: A team at Phase 4 has evidence bundles, evaluation gates, and
 defined autonomy tiers. An agent generates a migration that renames a database
 column used by three downstream services. The evidence bundle is complete:
@@ -6495,6 +6756,10 @@ review record, retrospective audit findings.</p>
 requiring human review for all of them. This creates the rubber-stamping failure
 mode. The goal is not to review everything — it is to review the right things
 with enough attention to catch real problems.</p>
+<p><strong>Relationship to decision points:</strong> The risk classes here decide how many
+changes reach a human. For the decisions that do, see
+<a href="#pattern-i-decision-brief-and-escalation-path">Pattern I</a> for what the human
+should be shown and how the decision is recorded.</p>
 <p><strong>Relationship to Three Lines of Defense:</strong> In regulated environments, the
 classification pre-screener is a 1st-line control. The 2nd-line independent
 validation function reviews the classification criteria periodically (not
@@ -6558,6 +6823,68 @@ be reduced to exclude the interaction class that produces the failure.</p>
 surface failure modes that no persona model anticipates. The Persona Simulator is
 a pre-ship filter, not a substitute for post-ship observation. It raises the floor;
 it does not guarantee the ceiling.</p>
+<hr>
+<h3 id="pattern-i-decision-brief-and-escalation-path">Pattern I — Decision Brief and Escalation Path</h3><p><strong>When to use:</strong> Whenever an agent reaches a fork that a human should decide, and
+for designing which forks reach a human at all. This pattern generalizes the
+structured request in Pattern E and complements the volume-reduction approach in
+Pattern G. The normative text is in
+<a href="manifesto-principles-05.html#decision-rights-and-the-escalation-path">Principle 5</a>.</p>
+<p><strong>The problem it solves:</strong> A human cannot be asked every few seconds, and a human
+who is asked too often scrutinizes less. Yet some decisions must stay with a human,
+and a human can only decide well on what they are shown. The failure to avoid is
+an approval request that carries a conclusion and no way to challenge it.</p>
+<p><strong>Scenario:</strong> An agent at Tier 2 is implementing a feature and reaches a fork:
+the change needs a new library, and two candidates exist.</p>
+<p><strong>Steps:</strong></p>
+<ol>
+<li><strong>Match the fork to a decision point.</strong> The register has a &quot;dependency
+choice&quot; entry: framer = agent, pattern = HITL, accountable human = the domain
+owner, brief form = full (new dependencies change the supply chain and are
+hard to reverse), default = defer. If no entry matched, the fork would be
+escalated under the most restrictive pattern and logged as a candidate for
+registration.</li>
+<li><strong>Frame before options.</strong> The brief opens with the intent, a problem statement
+the human can challenge (&quot;we need streaming JSON parsing at this size; is that
+the right problem?&quot;), and what is being decided.</li>
+<li><strong>Present genuinely different alternatives.</strong> Library A, library B, and
+writing a small internal parser — plus deferring, which does not count toward
+the diversity floor. Each alternative lists consequences, how it could fail
+(one sentence of &quot;imagine this failed in six months: why?&quot;), who is
+affected, and what it would take to reverse.</li>
+<li><strong>Separate evidence from synthesis.</strong> Raw evidence (license text, advisory
+records, benchmark output) is quoted with provenance. The agent&#39;s reading of
+it is labeled as the agent&#39;s reading.</li>
+<li><strong>Recommendation after the alternatives.</strong> The full brief shows the agent&#39;s
+recommendation, its assumptions, and what would change it, only after the
+alternatives. The brief states how long checking the key claims against the
+trace takes.</li>
+<li><strong>Decide and record.</strong> The human decides, possibly reframing (&quot;neither; reuse
+the existing parser&quot;). The decision record stores the brief as shown, the
+decision, the rationale, who decided, and the time taken.</li>
+<li><strong>After-action review.</strong> At a set interval the predicted consequences are
+compared with what happened, and the result feeds the decision point&#39;s
+evidence for its current pattern.</li>
+</ol>
+<p><strong>Compact form.</strong> A routine reversible decision (bumping a patch version of an
+existing dependency) uses a compact brief: what is decided, the consequence, how
+to verify, deadline and default, and a link to the full brief. The recommendation
+may lead.</p>
+<p><strong>Evidence bundle:</strong> The register entry, the brief as shown, the decision record,
+the after-action record, and the escalation-precision and override-correctness
+figures for the decision point.</p>
+<p><strong>Anti-patterns:</strong></p>
+<ul>
+<li><em>Strawman alternatives:</em> two weak options and the one the agent wanted. The
+adequacy audit looks for this.</li>
+<li><em>Conclusion-first approval:</em> a one-line &quot;approve?&quot; that passes a verifiability
+check but gives the human nothing to decide with.</li>
+<li><em>Escalate everything:</em> every fork becomes a human request. Escalation precision
+falls, humans ignore the stream, and the control degrades to the rubber-stamping
+failure described in Pattern G.</li>
+</ul>
+<p><strong>Relationship to other patterns:</strong> Pattern E is the special case where the fork
+is a tier change. Pattern G reduces how many decisions need a human by risk
+classification; this pattern governs what the human sees for the ones that remain.</p>
 <hr>
 <h2 id="failure-patterns">Failure Patterns</h2><h3 id="hallucination-loop">Hallucination Loop</h3><p>An agent misreads a timeout error as auth failure, applies credential retries,
 and increases incident volume. Each retry generates plausible-but-wrong output
@@ -7887,6 +8214,80 @@ counsel sign-off.</p>
 </tr>
 </tbody></table>
 <hr>
+<h3 id="design-thinking">Design thinking</h3><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Term</td>
+<td>Design thinking</td>
+</tr>
+<tr>
+<td>What practitioners mean by it</td>
+<td>A human-centered approach to problem solving that frames the problem before generating solutions, deliberately widens the options (diverges) and then narrows them (converges), and tests cheaply. Often presented as the &quot;Double Diamond&quot;: one diamond to understand and define the problem, a second to develop and deliver a solution.</td>
+</tr>
+<tr>
+<td>Provenance and date</td>
+<td>Design-practice tradition from the late twentieth century; the Double Diamond was developed by the UK Design Council around 2003 and shared from about 2004, per the Design Council&#39;s own history page.</td>
+</tr>
+<tr>
+<td>Which existing AEM construct covers it</td>
+<td>The decision brief in <a href="manifesto-principles-05.html#decision-rights-and-the-escalation-path">Principle 5</a> carries the substance in plain terms: the problem statement the human can challenge (frame before options), genuinely different alternatives including a reversible probe (diverge, then the human converges), and the human&#39;s right to reframe. The <a href="operational-templates/decision-brief.html">decision brief template</a> defines the fields.</td>
+</tr>
+<tr>
+<td>What AEM explicitly does NOT claim</td>
+<td>AEM does not adopt design thinking as a method or require any design-thinking process. It does not claim the Double Diamond improves agent-oversight decisions: no study of that is known, and the brief&#39;s properties are reasoned from adjacent research and are to be tested in a pilot.</td>
+</tr>
+<tr>
+<td>Evidence class</td>
+<td>practitioner analysis</td>
+</tr>
+<tr>
+<td>Position date</td>
+<td>2026-12-01</td>
+</tr>
+</tbody></table>
+<hr>
+<h3 id="mental-model">Mental model</h3><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Term</td>
+<td>Mental model</td>
+</tr>
+<tr>
+<td>What practitioners mean by it</td>
+<td>A person&#39;s working picture of how a system behaves, used to predict what it will do and to decide what to do. In human–AI work, the concern is whether the human&#39;s picture of the agent, and of the situation, is accurate and current — and whether human and agent are working from compatible pictures. The term is also used loosely in this corpus and elsewhere for any simplifying assumption; this row concerns only the technical sense.</td>
+</tr>
+<tr>
+<td>Provenance and date</td>
+<td>Cognitive-science and human-factors usage from the late twentieth century onward; related work on situation awareness and on shared mental models in teams, and a growing preprint literature on shared mental models for human–AI teams.</td>
+</tr>
+<tr>
+<td>Which existing AEM construct covers it</td>
+<td>The situation digest, the intervention and reversion exercises, and the after-action review described in the <a href="#decision-rights-escalation-and-human-attention-extended-guidance">extended guidance for Principle 5</a> and required in outline by the &quot;humans must stay able to act&quot; sentence in <a href="manifesto-principles-05.html#decision-rights-and-the-escalation-path">Principle 5</a>. The <a href="operational-templates/decision-record.html">decision record</a> supplies the predicted-versus-actual comparison.</td>
+</tr>
+<tr>
+<td>What AEM explicitly does NOT claim</td>
+<td>AEM does not claim that digests, drills or after-action reviews measurably improve a human&#39;s mental model of an agent system; the evidence for human–AI shared-mental-model methods is early. AEM does not use &quot;mental model&quot; as a defined term in normative text.</td>
+</tr>
+<tr>
+<td>Evidence class</td>
+<td>peer-reviewed (human-factors and cognitive-science concept); preprint (human–AI shared mental model methods). Stated honestly: none is a controlled study of agent oversight.</td>
+</tr>
+<tr>
+<td>Position date</td>
+<td>2026-12-01</td>
+</tr>
+</tbody></table>
+<hr>
 <h2 id="related-pages">Related pages</h2><ul>
 <li><a href="#companion-guide">Companion Guide</a> — full table of contents.</li>
 <li><a href="#companion-frameworks">Frameworks</a> — maturity spectrum and cross-cutting definitions.</li>
@@ -7989,7 +8390,13 @@ number of downstream systems or users, reversibility of the harm, and time to
 detection. Blast radius is the primary input to tier assignment. It is assessed
 per task class, not per agent.</p>
 <hr>
-<h2 id="c">C</h2><p><strong>Composite agent state</strong>
+<h2 id="c">C</h2><p><strong>Classification coverage</strong>
+The share of observed forks that matched a registered decision point. Unmatched
+forks are escalated or handled under the most restrictive permitted pattern and
+reviewed as candidates for registration. Where traces cannot recognize forks,
+coverage is not measurable and the register says so. See <em>Decision point</em> and
+Principle 5.</p>
+<p><strong>Composite agent state</strong>
 The five components that together constitute what an agent &quot;is&quot; at any point in
 time: application code, system prompt, foundation model version, knowledge base
 version, and memory state. Relevant to versioning and incident investigation.
@@ -8006,7 +8413,36 @@ prompt, prior tool call results, retrieved knowledge, and conversation history.
 Context windows are a finite resource; context engineering (P7) governs what
 enters them and when items are pruned or archived.</p>
 <hr>
-<h2 id="d">D</h2><p><strong>Definition of Done (DoD)</strong>
+<h2 id="d">D</h2><p><strong>Decision brief</strong>
+What a human is shown when asked to decide. It lets the human challenge the
+framing, see genuine alternatives with their consequences and failure modes,
+verify the key claims within a stated time, know the deadline and default, and
+see raw evidence separately from the agent&#39;s synthesis. A <em>full</em> brief (for
+non-delegable, Tier 3, novel or irreversible decisions and expert review) shows
+alternatives before the recommendation; a <em>compact</em> brief serves routine
+reversible and time-critical decisions. An agent writes it, so it is untrusted
+until checked against the trace. Field definitions are in
+<code>operational-templates/decision-brief.md</code>.</p>
+<p><strong>Decision point</strong>
+A recurring kind of fork inside a task, such as choosing a dependency, retrying
+or aborting, or changing a schema. The unit on which decision rights are
+assigned and the decision-rights register is keyed.</p>
+<p><strong>Decision record</strong>
+The durable record of one human decision: the brief exactly as shown, the
+decision, the rationale, who decided, and the time taken. Required by the
+decision-record minimum bar in Principle 5. See
+<code>operational-templates/decision-record.md</code>.</p>
+<p><strong>Decision rights</strong>
+The answers, for each decision point, to three questions: who <em>frames</em> it
+(defines the problem and generates the options), who <em>decides</em>, and who
+<em>answers</em> for the outcome. The decider follows from the oversight pattern; the
+party who answers is always a named human (P12). See Principle 5.</p>
+<p><strong>Decision-rights register</strong>
+The register of decision points at which an agent operates at Tier 2 or above,
+with the framer, oversight pattern, decider, accountable human, escalation
+triggers and default for each. Entries at Tier 3 and above carry extended
+fields. See <code>operational-templates/decision-rights-register.md</code>.</p>
+<p><strong>Definition of Done (DoD)</strong>
 The set of conditions a change must satisfy before it is considered complete.
 The agentic DoD requires a change to be: Loop-Complete, Traceable, Verified,
 Provable (when risk requires it), Learned from, Governed, Economical, and
@@ -8030,7 +8466,12 @@ a governed domain has a domain owner. The domain owner is not the author of
 every artifact — agents generate many — but is the human who cannot disclaim
 responsibility for what ships. See <em>P12 — Accountability</em>.</p>
 <hr>
-<h2 id="e">E</h2><p><strong>Evaluation</strong>
+<h2 id="e">E</h2><p><strong>Escalation precision</strong>
+The share of escalations to a human that changed or informed the decision. Low
+precision means humans are asked things the system could settle, and the
+likely result is that requests stop being read. A governed signal alongside
+rubber-stamping detection (Principle 9).</p>
+<p><strong>Evaluation</strong>
 A structured test that verifies agent output against a specified behavior or
 property. Evaluations are not the same as unit tests: they include adversarial
 cases, behavioral regression coverage, and holdout cases not derived from the
@@ -8081,6 +8522,13 @@ and may be incorrect; it requires governance to prevent drift.</p>
 <p><strong>Loop-ready specification</strong>
 A specification that has passed the specification readiness gate and is ready to
 enter the Agentic Loop&#39;s Specify phase. See <code>specification-readiness.md</code>.</p>
+<hr>
+<h2 id="m">M</h2><p><strong>Monitoring by exception</strong>
+Human oversight in which detection is automatic and humans receive exceptions,
+as against continuous human watching. Detection means an automated mechanism
+that routes exceptions to a named responder; a human watching a dashboard is not
+a detection mechanism. Required for HOTL by the additional HOTL bar in
+Principle 5.</p>
 <hr>
 <h2 id="o">O</h2><p><strong>Operational DoD</strong>
 The ASDLC Layer 4 Definition of Done. Defined in <code>asdlc/operations/dod.md</code>.</p>
@@ -8134,11 +8582,21 @@ Structured adversarial testing of an agent product&#39;s behavioral boundaries:
 prompt injection, persona break attempts, behavioral envelope probing. A
 required evaluation practice before release. Defined in
 <code>agent-behavioral-evaluation.md</code>.</p>
+<p><strong>Reframe rate</strong>
+How often a human changed the problem statement or the set of alternatives in a
+decision brief. Near zero on a decision point that is nominally HITL can mean the
+human is not deciding; very high can mean the agent is framing poorly. Read with
+override correctness.</p>
 <p><strong>Release DoD</strong>
 The ASDLC Layer 3 Definition of Done. Defined in <code>release-governance.md</code>.</p>
 <p><strong>Release gate</strong>
 The ASDLC Layer 2→3 interface: the conditions a loop output must satisfy before
 it can enter the release layer for production deployment.</p>
+<p><strong>Review capacity</strong>
+The amount of human scrutiny actually available for the decisions that reach
+people. Each human gate spends it. It limits the usable autonomy tier alongside
+the phase ceiling; it is a ceiling and not an allocable budget (see
+<em>Policy envelope</em> for the retired &quot;budget&quot; wording). Calibrate locally.</p>
 <p><strong>Rollback gate</strong>
 An infrastructure-enforced checkpoint that requires verified rollback capability
 before an action is authorized at Tier 3. A rollback gate confirms that (a) the
@@ -8623,6 +9081,31 @@ craftsmanship went down. That is not a morale problem to be managed. It is a
 workflow design problem to be solved — through better specifications (reducing
 the need for review), better evaluations (automating the reviewable parts), and
 better traces (making the non-automatable review faster).</p>
+<h3 id="owning-decision-rights-and-staying-able-to-act">Owning Decision Rights and Staying Able to Act</h3><p>As agents take on more, the decisions left to people are fewer and harder, and
+the people making them get less practice on the easy cases. Two roles follow.</p>
+<p><strong>Decision-point owners</strong> (usually the domain owner) keep the
+<a href="operational-templates/decision-rights-register.html">decision-rights register</a>
+entries for their domain: who frames, who decides, who is accountable, when it
+escalates, which brief form applies. They also own the review cadence for the
+evidence behind each entry, and they decide when a decision point is promoted to
+a less restrictive pattern or pulled back.</p>
+<p><strong>Qualified reviewers</strong> are the people allowed to decide expert and
+non-delegable decision points. Document their qualifications, and keep their
+number matched to the decisions routed to them: a qualified reviewer who is
+asked too often scrutinizes less, and the response is to reduce what is
+escalated, not to add reviewers to the same queue.</p>
+<p>Keeping people able to act is part of the job design, not a training extra:</p>
+<ul>
+<li>Give HOTL and Tier 4 owners a regular situation digest so their picture of the
+system stays current.</li>
+<li>Run the intervention and reversion exercises from the seeded-exception
+protocol (<a href="#decision-rights-escalation-and-human-attention-extended-guidance">Extended guidance</a>),
+at a defined cadence, with the people who would actually act.</li>
+<li>Hold after-action reviews comparing what a brief predicted with what happened.</li>
+<li>Protect time for the people on this rota; a job that is all responsibility
+and no practice is the one Bainbridge warned about in <em>Ironies of Automation</em>
+(1983).</li>
+</ul>
 <h3 id="the-acceleration-trap">The Acceleration Trap</h3><p>AI makes certain tasks faster. Faster tasks create the perception of more
 available capacity. More perceived capacity leads to more work being assigned.
 More work leads to more AI reliance. More AI reliance leads to more code that
@@ -8956,6 +9439,11 @@ verify,&quot; and learning to verify well takes practice.</p>
 <li>Assign domain owners and escalation rotations</li>
 <li>Standardize incident classification and rollback drills</li>
 <li>Begin tracking evidence bundle completeness and escaped defect rate</li>
+<li>Create the first <a href="operational-templates/decision-rights-register.html">decision-rights register</a>
+entries (core fields) for the decision points where agents operate at
+Tier 2: merge approvals and the escalations that already reach people. These
+entries also give you the oversight-load baseline that the Phase 4 → 5 gate
+needs (&quot;oversight load stable while output scales&quot;)</li>
 </ul>
 <p><strong>The hard part:</strong> Convincing teams that the evidence overhead is worth it when
 they&#39;re already shipping faster than ever. The acceleration trap makes
@@ -8969,6 +9457,10 @@ because it requires organizational change, not just tooling.</p>
 <p><strong>Organizational actions:</strong></p>
 <ul>
 <li>Establish shared evaluation registry and trace standards</li>
+<li>Complete the extended register fields for decision points operating at Tier
+3, and use the new trace standards to detect forks and measure classification
+coverage (see <a href="manifesto-principles-05.html#decision-rights-and-the-escalation-path">Decision rights and the escalation
+path</a>)</li>
 <li>Create platform ownership for agent runtime, routing, and memory governance</li>
 <li>Formalize security reviews for tools, connectors, and shared state</li>
 <li>Invest in the &quot;Rare&quot; skills identified in the Companion Guide&#39;s <a href="#skill-requirements-by-principle">Skill
@@ -9767,6 +10259,13 @@ engineer and one QA engineer. Small enough to iterate fast; large enough to
 test real workflows.</p>
 <p><strong>Scope:</strong> One domain, Tier 1 autonomy (agents analyze and propose), with
 evidence bundles required for every merged change.</p>
+<p><strong>Decision brief (optional):</strong> Trial the <a href="operational-templates/decision-brief.html">decision
+brief</a> on one decision point where a
+human already decides, in both forms if useful. Record escalation precision,
+time to decide and override correctness, and compare with and without the
+optional step of recording a preliminary leaning before seeing the
+recommendation. This is evidence-gathering: the brief&#39;s properties are reasoned
+from adjacent research, not validated for agent oversight.</p>
 <p><strong>Tooling investment:</strong> Minimal. Use existing CI/CD with added evidence
 gates. Do not invest in specialized agent platforms before validating the
 workflow.</p>
@@ -9944,6 +10443,77 @@ placed <em>outside</em> the live loop, working from different evidence, with a
 different scope and their own authority — the shadow audit in M4 below — is a
 different intervention from adding headcount to the same queue at the same
 volume, and the crew finding does not speak to it.</p>
+<h3 id="decision-rights-metrics-tier-2-and-above">Decision-Rights Metrics (Tier 2 and above)</h3><p>These metrics apply to decision points in the
+<a href="operational-templates/decision-rights-register.html">decision-rights register</a>.
+Count decision <em>instances</em> from traces, not register entries. They are
+heuristics to calibrate locally; none has a universal threshold, and, like the
+rubber-stamping screens above, each is a proxy that can be satisfied without
+the underlying thing being true. Use them to decide where to look.</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>What it shows</th>
+<th>Failure it points to</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Share of decision instances delegated</td>
+<td>How much of the decision volume runs at HOTL or HOLL</td>
+<td>Delegation that outruns evidence, or none at all</td>
+</tr>
+<tr>
+<td>Escalation rate and interruption rate (per human, per decision point)</td>
+<td>How much review capacity is being spent</td>
+<td>Over-escalation; a stream humans stop reading</td>
+</tr>
+<tr>
+<td><strong>Escalation precision</strong> — share of escalations that changed or informed the decision</td>
+<td>Whether requests are worth a human&#39;s attention</td>
+<td>Disuse: ignored or auto-approved requests</td>
+</tr>
+<tr>
+<td>Decision latency and time to decide</td>
+<td>Whether the process is usable and whether review is hurried</td>
+<td>Bottlenecks; rubber-stamping</td>
+</tr>
+<tr>
+<td>Override rate and <strong>override correctness</strong> — share of human overrides later confirmed right</td>
+<td>Whether humans add value when they intervene</td>
+<td>Nominal oversight; agent errors going uncaught</td>
+</tr>
+<tr>
+<td><strong>Reframe rate</strong> — how often the human changed the problem statement or alternatives</td>
+<td>Whether the human is deciding and whether the agent frames well</td>
+<td>Near zero on HITL: the human may not be deciding; very high: poor agent framing</td>
+</tr>
+<tr>
+<td>Reversal rate after approval</td>
+<td>Decision quality over time</td>
+<td>Weak briefs; weak verification</td>
+</tr>
+<tr>
+<td><strong>Classification coverage</strong></td>
+<td>Share of observed forks matching a registered decision point</td>
+<td>An incomplete register; undetected autonomy</td>
+</tr>
+<tr>
+<td>Prediction calibration (after-action review)</td>
+<td>How well predicted consequences matched outcomes</td>
+<td>Misleading briefs; miscalibrated trust</td>
+</tr>
+<tr>
+<td>Brief adequacy audit findings</td>
+<td>Strawman alternatives, boilerplate failure modes, blended evidence</td>
+<td>Briefs that approve narratives</td>
+</tr>
+</tbody></table>
+<p>Two cautions. First, a low escalation rate or a high approval rate is not
+evidence that oversight can relax; it falls identically when the system is
+reliable and when reviewers stop looking (see above, and the protocol below).
+Second, escalation precision and override correctness depend on a later
+judgment of what was right, so state how that judgment is made and who makes
+it.</p>
 <h3 id="engagement-falsification-protocol-proposed-unvalidated">Engagement Falsification Protocol (proposed, unvalidated)</h3><p><strong>Status.</strong> This is a <em>proposed evaluation design</em>, not a validated method and
 not a certification. No safety-critical field has a validated, non-disruptive
 way to distinguish functional oversight from rubber-stamping in live operations;

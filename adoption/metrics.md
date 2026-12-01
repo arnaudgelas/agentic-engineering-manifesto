@@ -138,6 +138,35 @@ different scope and their own authority — the shadow audit in M4 below — is 
 different intervention from adding headcount to the same queue at the same
 volume, and the crew finding does not speak to it.
 
+### Decision-Rights Metrics (Tier 2 and above)
+
+These metrics apply to decision points in the
+[decision-rights register](../operational-templates/decision-rights-register.md).
+Count decision *instances* from traces, not register entries. They are
+heuristics to calibrate locally; none has a universal threshold, and, like the
+rubber-stamping screens above, each is a proxy that can be satisfied without
+the underlying thing being true. Use them to decide where to look.
+
+| Metric | What it shows | Failure it points to |
+| --- | --- | --- |
+| Share of decision instances delegated | How much of the decision volume runs at HOTL or HOLL | Delegation that outruns evidence, or none at all |
+| Escalation rate and interruption rate (per human, per decision point) | How much review capacity is being spent | Over-escalation; a stream humans stop reading |
+| **Escalation precision** — share of escalations that changed or informed the decision | Whether requests are worth a human's attention | Disuse: ignored or auto-approved requests |
+| Decision latency and time to decide | Whether the process is usable and whether review is hurried | Bottlenecks; rubber-stamping |
+| Override rate and **override correctness** — share of human overrides later confirmed right | Whether humans add value when they intervene | Nominal oversight; agent errors going uncaught |
+| **Reframe rate** — how often the human changed the problem statement or alternatives | Whether the human is deciding and whether the agent frames well | Near zero on HITL: the human may not be deciding; very high: poor agent framing |
+| Reversal rate after approval | Decision quality over time | Weak briefs; weak verification |
+| **Classification coverage** | Share of observed forks matching a registered decision point | An incomplete register; undetected autonomy |
+| Prediction calibration (after-action review) | How well predicted consequences matched outcomes | Misleading briefs; miscalibrated trust |
+| Brief adequacy audit findings | Strawman alternatives, boilerplate failure modes, blended evidence | Briefs that approve narratives |
+
+Two cautions. First, a low escalation rate or a high approval rate is not
+evidence that oversight can relax; it falls identically when the system is
+reliable and when reviewers stop looking (see above, and the protocol below).
+Second, escalation precision and override correctness depend on a later
+judgment of what was right, so state how that judgment is made and who makes
+it.
+
 ### Engagement Falsification Protocol (proposed, unvalidated)
 
 **Status.** This is a *proposed evaluation design*, not a validated method and

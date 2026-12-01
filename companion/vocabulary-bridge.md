@@ -189,6 +189,34 @@ Every row uses exactly these seven fields, in this order:
 
 ---
 
+### Design thinking
+
+| Field | Content |
+|---|---|
+| Term | Design thinking |
+| What practitioners mean by it | A human-centered approach to problem solving that frames the problem before generating solutions, deliberately widens the options (diverges) and then narrows them (converges), and tests cheaply. Often presented as the "Double Diamond": one diamond to understand and define the problem, a second to develop and deliver a solution. |
+| Provenance and date | Design-practice tradition from the late twentieth century; the Double Diamond was developed by the UK Design Council around 2003 and shared from about 2004, per the Design Council's own history page. |
+| Which existing AEM construct covers it | The decision brief in [Principle 5](../manifesto/manifesto-principles-05.md#decision-rights-and-the-escalation-path) carries the substance in plain terms: the problem statement the human can challenge (frame before options), genuinely different alternatives including a reversible probe (diverge, then the human converges), and the human's right to reframe. The [decision brief template](../operational-templates/decision-brief.md) defines the fields. |
+| What AEM explicitly does NOT claim | AEM does not adopt design thinking as a method or require any design-thinking process. It does not claim the Double Diamond improves agent-oversight decisions: no study of that is known, and the brief's properties are reasoned from adjacent research and are to be tested in a pilot. |
+| Evidence class | practitioner analysis |
+| Position date | 2026-12-01 |
+
+---
+
+### Mental model
+
+| Field | Content |
+|---|---|
+| Term | Mental model |
+| What practitioners mean by it | A person's working picture of how a system behaves, used to predict what it will do and to decide what to do. In human–AI work, the concern is whether the human's picture of the agent, and of the situation, is accurate and current — and whether human and agent are working from compatible pictures. The term is also used loosely in this corpus and elsewhere for any simplifying assumption; this row concerns only the technical sense. |
+| Provenance and date | Cognitive-science and human-factors usage from the late twentieth century onward; related work on situation awareness and on shared mental models in teams, and a growing preprint literature on shared mental models for human–AI teams. |
+| Which existing AEM construct covers it | The situation digest, the intervention and reversion exercises, and the after-action review described in the [extended guidance for Principle 5](principles-05.md#decision-rights-escalation-and-human-attention-extended-guidance) and required in outline by the "humans must stay able to act" sentence in [Principle 5](../manifesto/manifesto-principles-05.md#decision-rights-and-the-escalation-path). The [decision record](../operational-templates/decision-record.md) supplies the predicted-versus-actual comparison. |
+| What AEM explicitly does NOT claim | AEM does not claim that digests, drills or after-action reviews measurably improve a human's mental model of an agent system; the evidence for human–AI shared-mental-model methods is early. AEM does not use "mental model" as a defined term in normative text. |
+| Evidence class | peer-reviewed (human-factors and cognitive-science concept); preprint (human–AI shared mental model methods). Stated honestly: none is a controlled study of agent oversight. |
+| Position date | 2026-12-01 |
+
+---
+
 ## Related pages
 
 - [Companion Guide](guide.md) — full table of contents.

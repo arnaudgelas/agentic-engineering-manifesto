@@ -138,3 +138,194 @@ substitute for domain-specific regulatory requirements.
   a complete incident review.
 
 ---
+
+## Decision Rights, Escalation and Human Attention: Extended Guidance
+
+*See [Decision rights and the escalation path](../manifesto/manifesto-principles-05.md#decision-rights-and-the-escalation-path)
+for the normative text. Worked example:
+[Pattern I](patterns.md#pattern-i-decision-brief-and-escalation-path).
+Templates: [decision-rights register](../operational-templates/decision-rights-register.md),
+[decision brief](../operational-templates/decision-brief.md),
+[decision record](../operational-templates/decision-record.md).*
+
+### Finding Decision Points
+
+Start from the forks that already reach humans: merge approvals, escalation
+requests, exception queues. Group them into recurring kinds ("dependency choice",
+"retry versus abort", "schema change") and register each as a decision point.
+Do not try to list every possible fork in advance. Register the high-volume and
+high-consequence ones first, then grow the register from what the traces show.
+
+Where traces can recognize a fork (a tool call or state change that matches a
+decision point's trigger), classification coverage is the share of observed
+forks that matched a registered decision point. Unmatched forks are handled under
+the most restrictive permitted pattern and reviewed as candidates for
+registration. Where trace standards do not yet exist, register decision points by
+hand from incident and review records; coverage then cannot be measured, and the
+register should say so.
+
+### Choosing Who Decides
+
+For each decision point, work through the assignment criteria in the principle,
+in this order:
+
+1. **Is it reserved to a human by Principle 12?** If yes, it is non-delegable
+   (HITL or EDL) and the rest of the analysis only chooses the brief form.
+2. **Can the outcome be verified, and how fast does feedback arrive?** Decisions
+   whose outcomes an evaluation suite or a production check confirms quickly
+   are candidates for delegation. Kahneman and Klein's analysis of when
+   intuitive judgment can be trusted turns on the same two conditions: an
+   environment regular enough to learn, and feedback from practice
+   ([Kahneman & Klein, 2009](https://pubmed.ncbi.nlm.nih.gov/19739881/)). The
+   point applies equally to agents and to humans: where feedback is slow or
+   absent, neither an agent's fluency nor a person's gut feeling is evidence of
+   quality.
+3. **How reversible is it, and how large is the blast radius?** Reversible,
+   low-blast-radius decisions with verifiable outcomes can run at HOTL or HOLL;
+   the irreversibility-window arithmetic in the principle still applies.
+4. **How novel is it?** Forks outside the specified distribution stay with a
+   human regardless of how the earlier criteria came out.
+5. **How time-critical is it?** Time-critical decisions use the compact brief,
+   or are delegated with a pre-defined reversion path; they are not made by
+   skipping the brief.
+
+An agent's statement of its own confidence is deliberately absent from this list.
+Confidence in an AI system has been associated with less critical effort from the
+people reviewing it ([Lee et al., 2025](https://doi.org/10.1145/3706598.3713778),
+a self-report survey, so an association and not a measured effect), and the
+principle already treats model-authored rationale as untrusted.
+
+### Escalation Rationing
+
+Treat each human gate as spending review capacity.
+
+- **Batch** non-urgent decisions into a digest delivered at a set cadence.
+- **Default on timeout** only where the decision is reversible; for irreversible
+  decisions the default is to defer.
+- **Measure interruption rate** per human and per decision point, and set a
+  target the register records.
+- **Track escalation precision**: the share of escalations that changed or
+  informed the decision. Low precision means humans are being asked things the
+  system could settle, and the likely consequence is that people stop
+  reading. Parasuraman and Riley describe the neglect or underuse of
+  automation as *disuse*, commonly traced to false alarms
+  ([Parasuraman & Riley, 1997](https://journals.sagepub.com/doi/10.1518/001872097778543886)).
+  Over-escalation is the same failure applied to humans: a stream of requests
+  that are not worth reading.
+- **Learn from precedent.** Every human decision is recorded. When the same
+  decision recurs with the same outcome, propose codifying it into the
+  envelope or the evaluation suite and remove the escalation.
+
+Also see the volume-reduction approach in
+[Pattern G](patterns.md#pattern-g-exception-based-governance-at-scale).
+
+### Monitoring by Exception: Seeded-Exception Protocol
+
+Human attention on a source where little happens degrades quickly; Bainbridge,
+drawing on vigilance research, concluded that rare abnormalities need automatic
+detection and alarms and cannot be left to continuous human watching
+([Bainbridge, 1983](https://doi.org/10.1016/0005-1098(83)90046-8)). A theory
+paper from process control rather than a measurement study, it is used here as a
+design principle. For HOTL decision points, measure rather than assume:
+
+1. **Seed exceptions.** Inject synthetic exceptions that the detection mechanism
+   should catch, including ones that arrive outside working hours.
+2. **Measure each stage**: detection, notification, acknowledgment by the named
+   responder, and intervention. Record each time.
+3. **Exercise the intervention.** The responder performs the real intervention or
+   reversion step in a safe environment, so that the time includes the actual
+   work and not the intention.
+4. **Check reachability.** A named responder and a named backup exist, and
+   acknowledgment time is measured, not only notification time.
+5. **Repeat at a defined cadence** and retain the evidence with the register
+   entry. A result that exceeds the irreversibility window means the pattern must
+   change (to HITL) or the action must be made more reversible.
+
+A human watching a dashboard does not count as a detection mechanism for this
+protocol.
+
+### Decision Point Lifecycle
+
+A decision point's pattern is a claim that can be wrong, and it changes over time.
+
+- **Promotion** (to a less restrictive pattern) needs evidence from the
+  register entry: escalation precision, override correctness (were the human's
+  overrides later confirmed right?), after-action results, and the absence of
+  unexplained reversals. Pre-define the triggers that would reverse the change
+  before promoting.
+- **Demotion** is immediate on a failure that the current pattern should have
+  caught, and is recorded with the reason.
+- **Review cadence** is stated in the entry. An entry with no recent evidence is
+  treated as stale and handled under the most restrictive pattern until
+  reviewed.
+
+### Decision Brief Adequacy Audit
+
+The agent writes the brief, so the brief is an untrusted assertion
+([Principle 9](../manifesto/manifesto-principles-09.md)). Check it independently:
+
+- **Automated completeness validation** against the template (the schema
+  if one is adopted): required properties present, verification path stated,
+  deadline and default present.
+- **Sampled audit** by someone other than the brief's author, at a defined
+  sampling rate set in the register. Auditors look for strawman alternatives,
+  boilerplate failure modes, evidence and synthesis blended together, and claims
+  that cannot be checked against the trace in the stated time.
+- **Outcome signals**: the reframe rate (how often the human changed the
+  problem statement or the alternatives) and override correctness. A reframe
+  rate near zero on a decision point that is nominally HITL can mean the human
+  is not deciding; a very high rate means the agent is framing poorly.
+- **Feedback**: audit findings update the template and the agent's briefing
+  instructions.
+
+### Why the Full Brief Shows Alternatives First
+
+Studies of people deciding with AI help find that designs that make the person
+think before accepting the AI's answer reduced over-reliance, while people
+liked those designs least
+([Buçinca, Malaya & Gajos, 2021](https://arxiv.org/abs/2102.09692)). These
+"cognitive forcing" designs cost time and goodwill, which is why the principle
+requires them only for the full brief, the highest-stakes cases. A further
+practice, recommended and not required: have the human record a preliminary
+leaning before seeing the recommendation, and compare it with the decision in the
+record. Test it in a pilot before requiring it. The evidence is from laboratory
+tasks and is not specific to agent oversight.
+
+### Keeping Humans Able to Act
+
+Automation that takes over the routine work leaves humans the exceptions, which
+are harder, with less practice. Bainbridge observed that a formerly experienced
+operator who monitors an automated process may now be inexperienced
+([Bainbridge, 1983](https://doi.org/10.1016/0005-1098(83)90046-8)). The
+principle requires that the named humans' ability to intervene is exercised and
+evidenced at a defined cadence. Practical means:
+
+- **Situation digests.** A periodic summary for HOTL and Tier 4 owners of what
+  the agent has been doing, what it escalated, what it decided alone, and what
+  changed. The aim is to keep the human's picture of the system current: what
+  is happening, what it means, and what is likely next. That is the subject of
+  research on *situation awareness*
+  ([Endsley, 1995](https://doi.org/10.1518/001872095779049543)).
+- **Intervention exercises.** Folded into the seeded-exception protocol above.
+- **Qualification.** Expert and non-delegable decisions need reviewers who can
+  evaluate the question, with their qualifications documented (the EDL bar).
+  People tend to skip checks they cannot perform; qualification is the remedy.
+- **After-action review.** Compare what the brief predicted with what happened.
+  The comparison keeps the human's expectations and the agent's behavior aligned
+  and feeds the lifecycle evidence.
+
+### Evidence and Its Limits
+
+The design above draws on human-factors research, much of it older and from
+other domains, and on recent studies that are small, self-reported, or
+simulated. No controlled study of approval fatigue in agent oversight is known
+to the authors. One recent preprint models oversight as a finite resource and
+argues that more escalation can lower safety, but the result comes from a model
+with an assumed fatigue curve and simulated reviewers on a small curated set,
+with no human participants
+([Turan, 2026](https://arxiv.org/abs/2606.08919)); treat it as a hypothesis.
+Treat every number you adopt from this guidance as a starting point to calibrate
+against your own review data, and treat the first pilot as evidence-gathering
+before any of the optional practices becomes mandatory.
+
+---

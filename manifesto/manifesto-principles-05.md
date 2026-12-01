@@ -127,7 +127,10 @@ from action to irreversibility must exceed the sum of alert detection latency,
 human notification latency, assessment time, and intervention execution time.
 If this condition cannot be satisfied, HOTL is not providing the claimed
 governance function — the pattern must be upgraded to HITL or the action's
-reversibility must be engineered to be longer.
+reversibility must be engineered to be longer. Detection here means an
+automated mechanism that routes exceptions to a named responder; a human
+watching a dashboard is not a detection mechanism (see *Decision rights and the
+escalation path* below).
 
 **Human Off the Loop (HOLL).** The agent executes fully autonomously within a
 machine-enforced policy envelope. No human is present during operation. This is
@@ -179,5 +182,104 @@ operation in practice.*
 not documented, or if their review produces no structured record of judgment
 rationale, independent validation is organizational theater, not a governance
 control.*
+
+### Decision rights and the escalation path
+
+Tiers and oversight patterns say what an agent may do and how a human is
+involved. They do not by themselves say who makes each decision, or what the
+human sees when asked to. As maturity rises, decisions rather than execution
+become the limiting resource, and human attention is the scarcest input to
+them. Every human gate spends review capacity: a human who is asked too often
+scrutinizes each request less, and an escalation policy that asks more can be
+less safe than one that asks better. Review capacity therefore limits the
+tier alongside the phase ceiling: a tier is real only to the extent that
+humans can exercise the oversight it assigns.
+
+*Evidence status (as of 2026-12-01): no controlled study of approval fatigue in
+agent oversight is known to the authors. The capacity limit is reasoned from
+human-factors research on monitoring and automation use. Calibrate it locally,
+as with every threshold in this document.*
+
+**Decision points.** A decision point is a recurring kind of fork inside a
+task — for example choosing a dependency, retrying or aborting, or changing a
+schema. Decision rights answer three questions for each decision point: who
+*frames* it (defines the problem and generates the options), who *decides*, and
+who *answers* for the outcome. The decider follows from the oversight pattern:
+a human under HITL and EDL, the agent under HOTL and HOLL. The party who
+answers is always a named human (P12). Decisions that P12 reserves to humans
+are marked non-delegable and are always HITL or EDL.
+
+**Assigning a pattern.** Assign the oversight pattern to each decision point
+by weighing reversibility and the irreversibility window, blast radius,
+novelty, whether the outcome can be verified and how quickly feedback arrives,
+whether P12 reserves it, and time-criticality. Delegate to the agent where
+outcomes are verifiable and feedback is fast, for example where an evaluation
+suite covers the decision. Where feedback is slow or absent, keep a human or a
+qualified expert and require structured analysis in place of intuitive
+judgment. An agent's own statement of confidence is not a criterion:
+model-authored rationale is an untrusted assertion (P9).
+
+**The register.** Any decision point at which an agent operates at Tier 2 or
+above has an entry in a decision-rights register: framer, oversight pattern,
+decider, accountable human, escalation triggers, and the default. Entries at
+Tier 3 and above also state the brief form, the evidence supporting the
+current pattern, and how classification coverage is tracked; Tier 4 entries
+add reversion triggers and an audit cadence. "Tier" means what the agent's
+permissions actually allow, not what is declared.
+
+**Escalation.** Escalation triggers are defined in advance and not left to the
+agent's discretion alone: leaving the envelope, an irreversible step,
+conflicting evidence, novelty, repeated failure, or a cost ceiling. A fork that
+matches no registered decision point is escalated, or handled under the most
+restrictive pattern permitted; it is never resolved on agent discretion alone.
+Escalation is rationed: non-urgent decisions are batched, a default on timeout
+is permitted only for reversible decisions, and interruption rate is measured.
+Every human decision is recorded, and recurring decisions are codified into the
+envelope so that future escalations shrink. Moving a decision point to a less
+restrictive pattern needs evidence that the current pattern is working
+(escalation precision, override correctness, after-action results) and
+pre-defined triggers that reverse it; a failure reverses it.
+
+**The decision brief.** When a human decides, what they see determines the
+quality of the decision. The brief lets the human see what is being decided and
+challenge the framing; see genuine alternatives with the consequences and
+failure modes of each; verify the key claims within a stated time; know the
+deadline and the default if there is no response; and see raw evidence, quoted
+with provenance, separately from the agent's synthesis. A *full* brief — for
+non-delegable decisions, Tier 3, novel or irreversible decisions, and expert
+review — also shows the alternatives before the recommendation, and offers at
+least two materially different alternatives besides deferring or doing nothing,
+or records why fewer exist. A *compact* brief serves routine reversible
+decisions and time-critical cases. The brief as shown is recorded with the
+decision, the rationale, the decider, and the time taken. An agent writes the
+brief, so it is an untrusted assertion until checked against the trace:
+completeness is validated automatically and sampled by someone other than the
+author.
+
+**Humans must stay able to act.** Where a pattern relies on a human acting —
+HOTL intervention, HOLL reversion — the named humans' ability to do so is
+exercised and evidenced at a defined cadence.
+
+*Minimum bar (decision rights): If the decision points in an agent's work have
+no stated framer, decider and accountable human, who decides is whoever happens
+to be present, and the tier model is nominal.*
+
+*Minimum bar (unclassified forks): If a fork with no registered decision point
+can be resolved on agent discretion alone, decision rights exist only on paper.*
+
+*Minimum bar (escalation): If escalation relies only on agent discretion, or
+its precision is not measured, it is either silent or noise.*
+
+*Minimum bar (decision brief): If a human-decided brief cannot be checked
+against the trace within its stated verification time, the human is approving a
+narrative.*
+
+*Minimum bar (decision record): If the brief as shown to the human is not
+recorded alongside the decision, the decision cannot be audited or learned
+from.*
+
+*Minimum bar (HOTL, monitoring by exception): In addition to the HOTL minimum
+bar above, HOTL that depends on continuous human vigilance is not providing
+oversight; detection must be automatic and humans must receive exceptions.*
 
 ---

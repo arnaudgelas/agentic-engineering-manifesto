@@ -123,6 +123,13 @@ per task class, not per agent.
 
 ## C
 
+**Classification coverage**
+The share of observed forks that matched a registered decision point. Unmatched
+forks are escalated or handled under the most restrictive permitted pattern and
+reviewed as candidates for registration. Where traces cannot recognize forks,
+coverage is not measurable and the register says so. See *Decision point* and
+Principle 5.
+
 **Composite agent state**
 The five components that together constitute what an agent "is" at any point in
 time: application code, system prompt, foundation model version, knowledge base
@@ -145,6 +152,40 @@ enters them and when items are pruned or archived.
 ---
 
 ## D
+
+**Decision brief**
+What a human is shown when asked to decide. It lets the human challenge the
+framing, see genuine alternatives with their consequences and failure modes,
+verify the key claims within a stated time, know the deadline and default, and
+see raw evidence separately from the agent's synthesis. A *full* brief (for
+non-delegable, Tier 3, novel or irreversible decisions and expert review) shows
+alternatives before the recommendation; a *compact* brief serves routine
+reversible and time-critical decisions. An agent writes it, so it is untrusted
+until checked against the trace. Field definitions are in
+`operational-templates/decision-brief.md`.
+
+**Decision point**
+A recurring kind of fork inside a task, such as choosing a dependency, retrying
+or aborting, or changing a schema. The unit on which decision rights are
+assigned and the decision-rights register is keyed.
+
+**Decision record**
+The durable record of one human decision: the brief exactly as shown, the
+decision, the rationale, who decided, and the time taken. Required by the
+decision-record minimum bar in Principle 5. See
+`operational-templates/decision-record.md`.
+
+**Decision rights**
+The answers, for each decision point, to three questions: who *frames* it
+(defines the problem and generates the options), who *decides*, and who
+*answers* for the outcome. The decider follows from the oversight pattern; the
+party who answers is always a named human (P12). See Principle 5.
+
+**Decision-rights register**
+The register of decision points at which an agent operates at Tier 2 or above,
+with the framer, oversight pattern, decider, accountable human, escalation
+triggers and default for each. Entries at Tier 3 and above carry extended
+fields. See `operational-templates/decision-rights-register.md`.
 
 **Definition of Done (DoD)**
 The set of conditions a change must satisfy before it is considered complete.
@@ -176,6 +217,12 @@ responsibility for what ships. See *P12 — Accountability*.
 ---
 
 ## E
+
+**Escalation precision**
+The share of escalations to a human that changed or informed the decision. Low
+precision means humans are asked things the system could settle, and the
+likely result is that requests stop being read. A governed signal alongside
+rubber-stamping detection (Principle 9).
 
 **Evaluation**
 A structured test that verifies agent output against a specified behavior or
@@ -251,6 +298,17 @@ enter the Agentic Loop's Specify phase. See `specification-readiness.md`.
 
 ---
 
+## M
+
+**Monitoring by exception**
+Human oversight in which detection is automatic and humans receive exceptions,
+as against continuous human watching. Detection means an automated mechanism
+that routes exceptions to a named responder; a human watching a dashboard is not
+a detection mechanism. Required for HOTL by the additional HOTL bar in
+Principle 5.
+
+---
+
 ## O
 
 **Operational DoD**
@@ -318,12 +376,24 @@ prompt injection, persona break attempts, behavioral envelope probing. A
 required evaluation practice before release. Defined in
 `agent-behavioral-evaluation.md`.
 
+**Reframe rate**
+How often a human changed the problem statement or the set of alternatives in a
+decision brief. Near zero on a decision point that is nominally HITL can mean the
+human is not deciding; very high can mean the agent is framing poorly. Read with
+override correctness.
+
 **Release DoD**
 The ASDLC Layer 3 Definition of Done. Defined in `release-governance.md`.
 
 **Release gate**
 The ASDLC Layer 2→3 interface: the conditions a loop output must satisfy before
 it can enter the release layer for production deployment.
+
+**Review capacity**
+The amount of human scrutiny actually available for the decisions that reach
+people. Each human gate spends it. It limits the usable autonomy tier alongside
+the phase ceiling; it is a ceiling and not an allocable budget (see
+*Policy envelope* for the retired "budget" wording). Calibrate locally.
 
 **Rollback gate**
 An infrastructure-enforced checkpoint that requires verified rollback capability

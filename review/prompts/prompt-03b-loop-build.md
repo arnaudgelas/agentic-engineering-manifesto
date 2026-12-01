@@ -184,9 +184,11 @@ Each subsection contains the following labelled blocks, in this exact order. All
 - **Operating tier during execution:** Tier {1–4} — {structural evidence from a named [[FRAMEWORK]] artefact}
 - **Permission set enumerable:** {Met / Partially met / Absent} — {evidence or verified absence}
 - **Out-of-scope tool invocation:** {Prevented / Logged only / Undetected} — {evidence or verified absence}
-- **Irreversibility window measured:** {Met / Partially met / Absent} — {evidence; if Absent, state that any HOTL claim is "the appearance of oversight" per the P5 minimum bar}
+- **Irreversibility window measured:** {Met / Partially met / Absent} — {evidence — for HOTL, "Met" requires seeded-exception results (detection, notification, acknowledgment and intervention times, including outside working hours) from an automated detection mechanism routing to a named, reachable responder; a human watching a dashboard is not detection; if Absent, state that any HOTL claim is "the appearance of oversight" per the P5 minimum bar}
 - **Containment mechanisms:** {list each with enforcement level, or a verified absence}
 - **Oversight pattern instantiated:** {HITL synchronous / HITL asynchronous / HOTL / HOLL / EDL / none} — {evidence}
+- **Decision rights stated** (Tier 2 and above): {Met / Partially met / Absent} — each decision point has a named framer, decider and accountable human in a register; a fork matching no entry escalates and is never resolved on agent discretion alone; {evidence or verified absence}
+- **Decision brief and record** (where a human decides): {Met / Partially met / Absent} — the brief can be checked against the trace in its stated time; the brief as shown is recorded with the decision; the full brief shows alternatives before the recommendation; {evidence or verified absence}
 - **Phase × tier compatibility** (`governance/phase-level-matrix.md`, AEM column): {verdict and reasoning}
 - **Tier 4 prerequisites** (only if [[FRAMEWORK]] claims or supports Tier 4): machine-enforced policy envelope {verdict}; passing control evaluations {verdict}; instrumented governance observability {verdict}; active rubber-stamping detection {verdict}. Absence of any one means Tier 4 is ungoverned production autonomy per the manifesto.
 ```
