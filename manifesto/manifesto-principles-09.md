@@ -96,7 +96,8 @@ freshness rules in the Definition of Done; controls in a failed or waived state
 with no recorded resolution timeline or expiry; accountability ownership gaps —
 active production components with no named, current owner; rubber-stamping
 patterns — review-time distribution anomalies and approval-without-trace events
-as defined in the accountability metrics; and model, prompt, or tool manifest
+as defined in the accountability metrics; escalation precision and
+classification coverage for decision points (Principle 5); and model, prompt, or tool manifest
 changes that have not triggered an evaluation re-run. Governance-state
 observability makes the difference between a system that is governed and a
 system that appears governed. If the current health of the governance state

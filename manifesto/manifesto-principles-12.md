@@ -100,6 +100,16 @@ involvement. Together they close the gap between "a named human is accountable"
 (a statement about who) and "accountability is actually being exercised" (a
 statement about how).
 
+**The decision brief is how visibility is delivered at the moment of
+decision.** The decisions this principle reserves to named humans — accepting
+residual risk, approving production exposure, waiving controls — are the
+non-delegable decision points defined in
+[Principle 5](manifesto-principles-05.md#decision-rights-and-the-escalation-path).
+For them, accountability is only as real as what the human sees: the framing,
+the alternatives and their failure modes, and a way to check the key claims
+against the trace. A brief the human cannot check is an approval of a
+narrative, not an exercise of accountability.
+
 Accountability failures in agentic systems cluster around three patterns:
 
 *Accountability diffusion* — the accountable human's name is on the record, but

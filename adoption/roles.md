@@ -287,6 +287,36 @@ workflow design problem to be solved — through better specifications (reducing
 the need for review), better evaluations (automating the reviewable parts), and
 better traces (making the non-automatable review faster).
 
+### Owning Decision Rights and Staying Able to Act
+
+As agents take on more, the decisions left to people are fewer and harder, and
+the people making them get less practice on the easy cases. Two roles follow.
+
+**Decision-point owners** (usually the domain owner) keep the
+[decision-rights register](../operational-templates/decision-rights-register.md)
+entries for their domain: who frames, who decides, who is accountable, when it
+escalates, which brief form applies. They also own the review cadence for the
+evidence behind each entry, and they decide when a decision point is promoted to
+a less restrictive pattern or pulled back.
+
+**Qualified reviewers** are the people allowed to decide expert and
+non-delegable decision points. Document their qualifications, and keep their
+number matched to the decisions routed to them: a qualified reviewer who is
+asked too often scrutinizes less, and the response is to reduce what is
+escalated, not to add reviewers to the same queue.
+
+Keeping people able to act is part of the job design, not a training extra:
+
+- Give HOTL and Tier 4 owners a regular situation digest so their picture of the
+  system stays current.
+- Run the intervention and reversion exercises from the seeded-exception
+  protocol ([Extended guidance](../companion/principles-05.md#decision-rights-escalation-and-human-attention-extended-guidance)),
+  at a defined cadence, with the people who would actually act.
+- Hold after-action reviews comparing what a brief predicted with what happened.
+- Protect time for the people on this rota; a job that is all responsibility
+  and no practice is the one Bainbridge warned about in *Ironies of Automation*
+  (1983).
+
 ### The Acceleration Trap
 
 AI makes certain tasks faster. Faster tasks create the perception of more

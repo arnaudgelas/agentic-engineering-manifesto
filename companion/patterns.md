@@ -127,6 +127,10 @@ Anti-pattern: The agent modifies the production config without escalation
 because its prompt says "complete the migration." Infrastructure enforcement —
 not prompt compliance — must block this.
 
+See [Pattern I](#pattern-i-decision-brief-and-escalation-path) for what the
+escalation request should carry when a human must decide among alternatives,
+not only approve one.
+
 ### Pattern F — Governance That Didn't Prevent the Incident
 
 Scenario: A team at Phase 4 has evidence bundles, evaluation gates, and
@@ -233,6 +237,11 @@ requiring human review for all of them. This creates the rubber-stamping failure
 mode. The goal is not to review everything — it is to review the right things
 with enough attention to catch real problems.
 
+**Relationship to decision points:** The risk classes here decide how many
+changes reach a human. For the decisions that do, see
+[Pattern I](#pattern-i-decision-brief-and-escalation-path) for what the human
+should be shown and how the decision is recorded.
+
 **Relationship to Three Lines of Defense:** In regulated environments, the
 classification pre-screener is a 1st-line control. The 2nd-line independent
 validation function reviews the classification criteria periodically (not
@@ -309,6 +318,77 @@ be reduced to exclude the interaction class that produces the failure.
 surface failure modes that no persona model anticipates. The Persona Simulator is
 a pre-ship filter, not a substitute for post-ship observation. It raises the floor;
 it does not guarantee the ceiling.
+
+---
+
+### Pattern I — Decision Brief and Escalation Path
+
+**When to use:** Whenever an agent reaches a fork that a human should decide, and
+for designing which forks reach a human at all. This pattern generalizes the
+structured request in Pattern E and complements the volume-reduction approach in
+Pattern G. The normative text is in
+[Principle 5](../manifesto/manifesto-principles-05.md#decision-rights-and-the-escalation-path).
+
+**The problem it solves:** A human cannot be asked every few seconds, and a human
+who is asked too often scrutinizes less. Yet some decisions must stay with a human,
+and a human can only decide well on what they are shown. The failure to avoid is
+an approval request that carries a conclusion and no way to challenge it.
+
+**Scenario:** An agent at Tier 2 is implementing a feature and reaches a fork:
+the change needs a new library, and two candidates exist.
+
+**Steps:**
+
+1. **Match the fork to a decision point.** The register has a "dependency
+   choice" entry: framer = agent, pattern = HITL, accountable human = the domain
+   owner, brief form = full (new dependencies change the supply chain and are
+   hard to reverse), default = defer. If no entry matched, the fork would be
+   escalated under the most restrictive pattern and logged as a candidate for
+   registration.
+2. **Frame before options.** The brief opens with the intent, a problem statement
+   the human can challenge ("we need streaming JSON parsing at this size; is that
+   the right problem?"), and what is being decided.
+3. **Present genuinely different alternatives.** Library A, library B, and
+   writing a small internal parser — plus deferring, which does not count toward
+   the diversity floor. Each alternative lists consequences, how it could fail
+   (one sentence of "imagine this failed in six months: why?"), who is
+   affected, and what it would take to reverse.
+4. **Separate evidence from synthesis.** Raw evidence (license text, advisory
+   records, benchmark output) is quoted with provenance. The agent's reading of
+   it is labeled as the agent's reading.
+5. **Recommendation after the alternatives.** The full brief shows the agent's
+   recommendation, its assumptions, and what would change it, only after the
+   alternatives. The brief states how long checking the key claims against the
+   trace takes.
+6. **Decide and record.** The human decides, possibly reframing ("neither; reuse
+   the existing parser"). The decision record stores the brief as shown, the
+   decision, the rationale, who decided, and the time taken.
+7. **After-action review.** At a set interval the predicted consequences are
+   compared with what happened, and the result feeds the decision point's
+   evidence for its current pattern.
+
+**Compact form.** A routine reversible decision (bumping a patch version of an
+existing dependency) uses a compact brief: what is decided, the consequence, how
+to verify, deadline and default, and a link to the full brief. The recommendation
+may lead.
+
+**Evidence bundle:** The register entry, the brief as shown, the decision record,
+the after-action record, and the escalation-precision and override-correctness
+figures for the decision point.
+
+**Anti-patterns:**
+
+- *Strawman alternatives:* two weak options and the one the agent wanted. The
+  adequacy audit looks for this.
+- *Conclusion-first approval:* a one-line "approve?" that passes a verifiability
+  check but gives the human nothing to decide with.
+- *Escalate everything:* every fork becomes a human request. Escalation precision
+  falls, humans ignore the stream, and the control degrades to the rubber-stamping
+  failure described in Pattern G.
+
+**Relationship to other patterns:** Pattern E is the special case where the fork
+is a tier change. Pattern G reduces how many decisions need a human by risk
+classification; this pattern governs what the human sees for the ones that remain.
 
 ---
 

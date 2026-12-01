@@ -305,6 +305,11 @@ verify," and learning to verify well takes practice.
 - Assign domain owners and escalation rotations
 - Standardize incident classification and rollback drills
 - Begin tracking evidence bundle completeness and escaped defect rate
+- Create the first [decision-rights register](../operational-templates/decision-rights-register.md)
+  entries (core fields) for the decision points where agents operate at
+  Tier 2: merge approvals and the escalations that already reach people. These
+  entries also give you the oversight-load baseline that the Phase 4 → 5 gate
+  needs ("oversight load stable while output scales")
 
 **The hard part:** Convincing teams that the evidence overhead is worth it when
 they're already shipping faster than ever. The acceleration trap makes
@@ -321,6 +326,10 @@ because it requires organizational change, not just tooling.
 
 **Organizational actions:**
 - Establish shared evaluation registry and trace standards
+- Complete the extended register fields for decision points operating at Tier
+  3, and use the new trace standards to detect forks and measure classification
+  coverage (see [Decision rights and the escalation
+  path](../manifesto/manifesto-principles-05.md#decision-rights-and-the-escalation-path))
 - Create platform ownership for agent runtime, routing, and memory governance
 - Formalize security reviews for tools, connectors, and shared state
 - Invest in the "Rare" skills identified in the Companion Guide's [Skill

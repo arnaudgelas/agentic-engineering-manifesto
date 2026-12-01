@@ -25,6 +25,8 @@ Phase progression for AEM teams (per [`manifesto/manifesto-principles-05.md#5-au
 
 (Note: AEM principles use "Phase 5+ with validated governance infrastructure" rather than naming Phase 6. For this matrix Phase 6 = the operational state where Tier 4 envelopes are authorised. The matrix uses Phase 6 for clarity.)
 
+**Decision-rights register.** Any decision point at which an agent operates at Tier 2 or above has a register entry; entries at Tier 3 and above also complete the extended fields ([`manifesto/manifesto-principles-05.md#decision-rights-and-the-escalation-path`](../manifesto/manifesto-principles-05.md#decision-rights-and-the-escalation-path)). Because the phase caps the tier, this means core entries from Phase 4 and extended fields from Phase 5. The tier is what the agent's permissions actually allow, not what is declared.
+
 ### 1.2 IGM Maturity Level (1–5)
 
 IGM does not formally name maturity levels in the principles, but the implementation guide and the eight-criterion Definition of Done (`intelligence-governance-manifesto/manifesto.md:147–158`) imply a progression. For this matrix, the levels are:
